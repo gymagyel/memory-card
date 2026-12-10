@@ -1,122 +1,136 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
 
+import { useState } from 'react';
+import Header from './components/Header';
+import Scoreboard from './components/Scoreboard';
+import CardGrid from './components/CardGrid';
+import pikachuImage from './assets/pokemon/pikachu.png';
+import bulbasaurImage from './assets/pokemon/bulbasaur.png';
+import charmanderImage from './assets/pokemon/charmander.png';
+import eeveeImage from './assets/pokemon/eevee.png';
+import gengarImage from './assets/pokemon/gengar.png';
+import jigglypuffImage from './assets/pokemon/jigglypuff.png';
+import lucarioImage from './assets/pokemon/lucario.png';
+import meowthImage from './assets/pokemon/meowth.png';
+import mewImage from './assets/pokemon/mew.png';
+import psyduckImage from './assets/pokemon/psyduck.png';
+import snorlaxImage from './assets/pokemon/snorlax.png';
+import squirtleImage from './assets/pokemon/squirtle.png';
+
+const pokemon = [
+  {
+    id: 1,
+    name: "Pikachu",
+    image: pikachuImage,
+  },
+  {
+    id: 2,
+    name: "Bulbasaur",
+    image: bulbasaurImage,
+  },
+  {
+    id: 3,
+    name: "Charmander",
+    image: charmanderImage,
+  },
+  {
+    id: 4,
+    name: "Eevee",
+    image: eeveeImage,
+  },
+  {
+    id: 5,
+    name: "Gengar",
+    image: gengarImage,
+  },{
+    id: 6,
+    name: "Jigglypuff",
+    image: jigglypuffImage,
+  },{
+    id: 7,
+    name: "Lucario",
+    image: lucarioImage,
+  },{
+    id: 8,
+    name: "Meowth",
+    image: meowthImage,
+  },{
+    id: 9,
+    name: "Mew",
+    image: mewImage,
+  },{
+    id: 10,
+    name: "Psyduck",
+    image: psyduckImage,
+  },
+  {
+    id: 11,
+    name: "Snorlax",
+    image: snorlaxImage,
+  },
+  {
+    id: 12,
+    name: "Squirtle",
+    image: squirtleImage,
+  },
+
+];
 function App() {
-  const [count, setCount] = useState(0)
+const [gameOver, setGameOver] = useState(false);
+const [score, setScore] = useState(0);
+const [bestScore, setBestScore] = useState(0);
+const [clickedCards, setClickedCards] = useState([]);
+const [shuffledPokemon, setShuffledPokemon] = useState(pokemon);
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+function handleClick(id) {
+    if (clickedCards.includes(id)) {
+    setGameOver(true);
+  } else {
+    setClickedCards([...clickedCards, id]);
+    setScore(score + 1);
+    if (score + 1 > bestScore) {
+  setBestScore(score + 1);
+}
+  }
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+  
+    shuffleCards();
 }
 
-export default App
+  function restartGame() {
+  setScore(0);
+  setClickedCards([]);
+  setGameOver(false);
+}
+function shuffleCards() {
+  const shuffled = [...shuffledPokemon];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const randomIndex = Math.floor(Math.random() * (i + 1));
+
+    const temp = shuffled[i];
+    shuffled[i] = shuffled[randomIndex];
+    shuffled[randomIndex] = temp;
+  }
+
+  setShuffledPokemon(shuffled);
+}
+  return (
+    <>
+      <Header />
+     
+      <Scoreboard score={score} bestScore={bestScore} />
+      
+{gameOver && (
+  <div className="game-over">
+    <h2>Game Over!</h2>
+    <p>Well played! Try again to beat your best score.</p>
+    <button onClick={restartGame}>Play Again</button>
+  </div>
+)}  
+
+ <CardGrid pokemon={shuffledPokemon} onCardClick={handleClick}/>
+    </>
+  );
+}
+
+export default App;
