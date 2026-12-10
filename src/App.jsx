@@ -82,6 +82,7 @@ const [clickedCards, setClickedCards] = useState([]);
 const [shuffledPokemon, setShuffledPokemon] = useState(pokemon);
 
 function handleClick(id) {
+  if (gameOver) return;
     if (clickedCards.includes(id)) {
     setGameOver(true);
   } else {
